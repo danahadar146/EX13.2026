@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.RadioGroup;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
@@ -15,6 +16,7 @@ public class MainActivity extends AppCompatActivity{
     EditText et1;
     EditText et2;
     Button btn;
+    RadioGroup rg;
     RadioButton rb1, rb2, rb3;
     int base,jump,num;
 
@@ -58,6 +60,14 @@ public class MainActivity extends AppCompatActivity{
         btn=findViewById(R.id.btn);
         et1=findViewById(R.id.et1);
         et2=findViewById(R.id.et2);
+        rg=findViewById(R.id.rg);
 
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        et1.setText("");
+        et2.setText("");
+        rg.clearCheck();
     }
 }
