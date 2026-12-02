@@ -20,14 +20,40 @@ public class MainActivity extends AppCompatActivity{
     RadioButton rb1, rb2, rb3;
     int base,jump,num;
 
+    public boolean isValidInteger(String str) {
+        if (str.isEmpty()||str.equals("-")) {
+            return false;
+        }
+        int startIndex=0;
+        if (str.charAt(0) =='-') {
+            startIndex=1;
+        }
+        for (int i =startIndex;i<str.length(); i++) {
+            char c =str.charAt(i);
+            if (c <'0' || c >'9') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 
     public void done(View view){
         String str1 = et1.getText().toString();
         String str2 = et2.getText().toString();
-        if(!str1.isEmpty() &&!str2.isEmpty()){
-            num=Integer.parseInt(str1);
-            jump=Integer.parseInt(str2);
+
+        if (!isValidInteger(str1)) {
+            et1.setText("not valid");
+            return;
         }
+        if (!isValidInteger(str2)) {
+            et2.setText("not valid");
+            return;
+        }
+        num=Integer.parseInt(str1);
+        jump=Integer.parseInt(str2);
+
         if(rb1.isChecked()==true){
             base=2;
         }
